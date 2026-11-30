@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kamal Tej's personal portfolio website" />
+  <title>Kamal Tej | Portfolio</title>
+  <style>
+    :root {
+      --primary: #4053b5;
+      --primary-dark: #293b91;
+      --ink: #20243a;
+      --muted: #697086;
+      --surface: #ffffff;
+      --soft: #eef0fb;
+      --page: #f7f8fc;
+      --shadow: 0 8px 24px rgba(35, 47, 105, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--page);
+      min-height: 100vh;
+    }
+    header {
+      min-height: 66px;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 6%;
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: .3px; }
+    nav { display: flex; align-items: center; gap: 10px; }
+    nav a {
+      color: white; text-decoration: none; font-weight: 700;
+      padding: 10px 14px; border-radius: 22px; transition: .2s ease;
+    }
+    nav a:hover, nav a.active { background: rgba(255,255,255,.18); }
+    main { width: min(1100px, 90%); margin: 0 auto; }
+    .page { display: none; min-height: calc(100vh - 66px); padding: 48px 0; }
+    .page.active { display: flex; flex-direction: column; }
+    .hero {
+      flex: 1; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 30px 12px 70px;
+    }
+    .avatar {
+      width: 150px; height: 150px; border-radius: 50%;
+      display: grid; place-items: center; margin-bottom: 24px;
+      color: white; font-size: 2.8rem; font-weight: 800;
+      background: linear-gradient(135deg, #7386ed, #3449a9);
+      border: 7px solid #e5e8ff; box-shadow: var(--shadow);
+    }
+    h1 { margin: 0 0 10px; color: var(--primary-dark); font-size: clamp(2rem, 5vw, 2.7rem); }
+    .subtitle { margin: 0 0 28px; color: var(--muted); font-size: 1.1rem; }
+    .intro { max-width: 650px; color: #525a70; line-height: 1.8; margin: 0 auto 28px; }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+      background: var(--primary); color: white; font-weight: 700;
+      padding: 12px 25px; border-radius: 24px; transition: .2s ease;
+      box-shadow: 0 4px 10px rgba(64,83,181,.2);
+    }
+    .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn.secondary { background: white; color: var(--primary); border: 1px solid #d9def8; }
+    .section-heading { text-align: center; margin: 8px 0 28px; }
+    .section-heading h2 { margin: 0 0 8px; color: var(--primary-dark); font-size: 2rem; }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .about-card {
+      background: var(--soft); border-radius: 22px; padding: clamp(24px, 5vw, 48px);
+      text-align: center; box-shadow: var(--shadow); margin: auto 0;
+    }
+    .about-icon { font-size: 3rem; margin-bottom: 12px; }
+    .about-card p { max-width: 800px; margin: 0 auto 24px; line-height: 1.8; color: #4d556b; }
+    .skills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 28px; }
+    .skill {
+      background: white; color: var(--primary-dark); border: 1px solid #dfe3fb;
+      border-radius: 20px; padding: 9px 15px; font-size: .94rem; font-weight: 700;
+    }
+    .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .project-card {
+      background: var(--surface); border-radius: 17px; padding: 25px;
+      box-shadow: var(--shadow); border: 1px solid #edf0f8;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(35,47,105,.14); }
+    .project-card h3 { margin: 0 0 12px; color: var(--primary-dark); font-size: 1.2rem; }
+    .project-card p { margin: 0; line-height: 1.65; color: #596176; }
+    .project-tag { display: inline-block; margin-top: 16px; color: var(--primary); font-size: .85rem; font-weight: 700; }
+    .back-home { display: flex; justify-content: center; margin: 30px 0 8px; }
+    footer { text-align: center; color: #858ba0; font-size: .88rem; padding: 18px; }
+    @media (max-width: 650px) {
+      header { padding: 12px 5%; flex-direction: column; gap: 8px; }
+      nav { width: 100%; justify-content: center; gap: 2px; }
+      nav a { padding: 9px 11px; font-size: .9rem; }
+      .page { min-height: calc(100vh - 112px); padding: 32px 0; }
+      .project-grid { grid-template-columns: 1fr; }
+      .avatar { width: 128px; height: 128px; font-size: 2.3rem; }
+      .about-card { margin: auto 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Kamal Tej</div>
+    <nav aria-label="Main navigation">
+      <a href="#home" data-page="home" class="active">Home</a>
+      <a href="#about" data-page="about">About Me</a>
+      <a href="#projects" data-page="projects">Projects</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page active" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="avatar" aria-label="Kamal Tej initials avatar">KT</div>
+        <h1 id="home-title">KAMAL TEJ</h1>
+        <p class="subtitle">B.Tech Student · Computer Science &amp; Engineering (AI &amp; ML)</p>
+        <p class="intro">
+          Hello! I'm Kamal Tej, a passionate Computer Science student interested in
+          technology, artificial intelligence, and web development. I enjoy learning
+          new skills and building creative projects that solve real-world problems.
+        </p>
+        <div class="actions">
+          <a class="btn" href="#about">About Me</a>
+          <a class="btn secondary" href="#projects">My Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="page" aria-labelledby="about-title">
+      <div class="section-heading">
+        <h2 id="about-title">About Me</h2>
+        <p>A little more about my interests and abilities</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon" aria-hidden="true">👨‍💻</div>
+        <p>
+          I am a B.Tech student specializing in Computer Science and Engineering
+          with an interest in Artificial Intelligence and Machine Learning. I like
+          exploring modern technologies, improving my programming skills, and
+          working on practical ideas through projects.
+        </p>
+        <h3>Skills &amp; Areas of Interest</h3>
+        <div class="skills">
+          <span class="skill">Python</span>
+          <span class="skill">Java</span>
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">Artificial Intelligence</span>
+          <span class="skill">Machine Learning</span>
+          <span class="skill">Responsive Web Design</span>
+        </div>
+        <a class="btn" href="#home">Back to Home</a>
+      </div>
+    </section>
+
+    <section id="projects" class="page" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">My Projects</h2>
+        <p>Some sample projects and areas I am exploring</p>
+      </div>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>Personal Portfolio Website</h3>
+          <p>A responsive personal website created using HTML, CSS, and JavaScript to present my profile, skills, and work.</p>
+          <span class="project-tag">HTML · CSS · JavaScript</span>
+        </article>
+        <article class="project-card">
+          <h3>Weather Forecast App</h3>
+          <p>A simple weather application concept that displays weather information for a selected city using a weather API.</p>
+          <span class="project-tag">JavaScript · API</span>
+        </article>
+        <article class="project-card">
+          <h3>Content Moderation System</h3>
+          <p>An AI-based project concept for identifying and filtering inappropriate text or media content.</p>
+          <span class="project-tag">Python · AI / ML</span>
+        </article>
+        <article class="project-card">
+          <h3>Student Management System</h3>
+          <p>A basic application concept to organize student details, maintain records, and make information easier to access.</p>
+          <span class="project-tag">Java · Database</span>
+        </article>
+      </div>
+      <div class="back-home"><a class="btn" href="#home">Back to Home</a></div>
+    </section>
+  </main>
+
+  <footer>© 2026 Kamal Tej · Personal Portfolio</footer>
+
+  <script>
+    const pages = document.querySelectorAll('.page');
+    const navLinks = document.querySelectorAll('nav a');
+
+    function showPage(pageName) {
+      const validPage = document.getElementById(pageName) ? pageName : 'home';
+      pages.forEach(page => page.classList.toggle('active', page.id === validPage));
+      navLinks.forEach(link => {
+        const selected = link.dataset.page === validPage;
+        link.classList.toggle('active', selected);
+        if (selected) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleNavigation() {
+      showPage(location.hash.replace('#', '') || 'home');
+    }
+
+    window.addEventListener('hashchange', handleNavigation);
+    handleNavigation();
+  </script>
+</body>
+</html>
